@@ -65,4 +65,4 @@ currentChunk["text"] = parseHeader(currentHeader) + "\n" + currentChunk["text"]
 chunks.append(currentChunk)
 
 with open('ollamaChunks.json', 'w') as f:
-    json.dump(chunks, f)
+    json.dump(chunks, f, indent=2)
