@@ -8,6 +8,7 @@ up:
 
 .PHONY: embed
 embed:
+	docker compose exec embedder python ollamaParser.py
 	docker compose exec embedder python ollamaEmbedder.py
 
 .PHONY: ask

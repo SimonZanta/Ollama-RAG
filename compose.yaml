@@ -18,9 +18,7 @@ services:
       pull:
         condition:
          service_completed_successfully
-    stdin_open: true
-    tty: true
-    command: sh -c "python ollamaEmbedder.py && sleep infinity"
+    command: sh -c "python ollamaParser.py && python ollamaEmbedder.py && sleep infinity"
     restart: unless-stopped
 
   pull:
