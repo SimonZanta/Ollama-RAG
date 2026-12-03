@@ -1,8 +1,6 @@
 .PHONY: build
 build:
-	docker compose up -d ollama
-	docker compose exec ollama ollama pull nomic-embed-text
-	docker compose exec ollama ollama pull qwen3:4b-instruct
+	docker compose up -d --build
 
 .PHONY: up
 up:
@@ -15,3 +13,11 @@ embed:
 .PHONY: ask
 ask:
 	docker compose exec embedder python ollamaQuestionEmbedder.py
+
+.PHONY: down
+down:
+	docker compose down
+
+.PHONY: remove
+remove:
+	docker compose down -v
